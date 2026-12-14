@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "lily",
+  "creator": {
+    "name": "vivianhaydon",
+    "url": "https://github.com/vivianhaydon"
+  },
+  "order": 16,
+  "accent": "#8E5BC8",
+  "assetBase": ".",
+  "rig": "rig.json",
+  "avatar": {
+    "candidates": [
+      "avatar.png",
+      "parts/face_base.png"
+    ],
+    "badgeStyle": "portrait"
+  },
+  "render": {
+    "bangsShadow": {
+      "alpha": 0.1,
+      "offsetY": 6
+    },
+    "lashBend": true
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "i18n": {
+    "zh-CN": {
+      "name": "莉莉",
+      "studioTitle": "莉莉 Studio",
+      "tagline": "柯基调酒师 · 38 层原创角色",
+      "featureHint": "转头、呼吸、头发物理、耳朵弹动、尾巴摆动、眨眼、说话和眼神跟随",
+      "keywords": "莉莉 换莉莉 柯基 调酒师 兽人 福瑞 lily corgi bartender 换角色 switch character"
+    },
+    "en": {
+      "name": "Lily",
+      "studioTitle": "Lily Studio",
+      "tagline": "Original character · 38 parts",
+      "featureHint": "head turn, breathing, hair physics, bouncing ears, a swaying tail, blinking, talking and eyes that look around",
+      "keywords": "Lily lily original character switch character"
+    }
+  }
+}

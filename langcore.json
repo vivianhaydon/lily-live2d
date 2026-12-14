@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": {
+    "en": "Lily",
+    "zh-CN": "莉莉"
+  },
+  "description": "Lily, the corgi bartender: an original character by vivianhaydon, 38 layers.",
+  "author": "vivianhaydon",
+  "license": "CC-BY-NC-ND-4.0",
+  "characters": [
+    {
+      "pack": "characters/lily/pack.json"
+    }
+  ]
+}

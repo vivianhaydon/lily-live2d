@@ -1,0 +1,18 @@
+Canvas lock: preserve 100% of the exact full-canvas 1:1 framing of the reference image
+(1536x1536), with the same pixel coordinates, scale and empty margins.
+Do not crop, zoom, resize, rotate or recenter the part; it must sit exactly where it sits
+in the reference so it can be stacked back onto the master sheet without moving.
+
+Draw 4 separate full-canvas registered layers from this close-up of a pair of anime eyes, for Live2D rigging of blinking and expressions. Layers 1 to 3 are new expression parts for these same eyes: draw them in the same anime cel shading, line art thickness and colors as the reference, and keep each part exactly where it sits on the face. Do not redraw or restyle anything that is visible in the original.
+
+Layer 0: the bare skin only: the face skin with blush, with the eyes, eyelashes, eyebrows and all hair completely removed and painted over in clean skin color.
+Layer 1: both eyes closed, one per eye, each exactly where that open eye is now: the upper eyelid lowered until it meets the lower lid, drawn as one curved dark lash line with the same thickness, color and outer corner lashes as the open eye's upper lashes, lying where the lids meet near the bottom of the eye opening and arching gently upward in the middle. If the upper eyelids carry eyeshadow, add only a thin soft band of it hugging the top of the line, no taller than the line is thick; never a full eyelid shape, never a dome. The closed eye must read as a single curved lash line, like a wink. No eye white, no iris, no highlight, no lower lashes and no skin.
+Layer 2: both eyelid creases only: the thin fold line of each upper eyelid that sits above the upper lashes, as a separate thin line in the original line color, painted complete where the bangs cover it. No lashes and no eyeshadow. If an eye has no visible crease line, leave that side empty.
+Layer 3: a starry-eye overlay on both eyes only: on each iris, one bright four-pointed star sparkle with a soft glow and one small round sparkle beside it, white with a faint tint of the iris color, centred on the iris and small enough to fit inside it. Nothing else.
+
+Layer 0 is the only opaque layer. Layers 1 to 3 must have clean antialiased edges, no white halo and nothing from other layers:
+
+Output: a PNG with a completely transparent background and a true alpha channel.
+Everything outside the requested part must be fully transparent (alpha 0).
+No checkerboard grid pattern, no solid white, black, grey or green background,
+no drop shadow, no ground shadow, no frame or border.

@@ -1,0 +1,16 @@
+Canvas lock: preserve 100% of the exact full-canvas {ASPECT} framing of the reference image
+({WIDTH}x{HEIGHT}), with the same pixel coordinates, scale and empty margins.
+Do not crop, zoom, resize, rotate or recenter the part; it must sit exactly where it sits
+in the reference so it can be stacked back onto the master sheet without moving.
+
+Decompose this full-body anime character illustration into 2 separate full-canvas registered layers for Live2D rigging of the tail, which will swing wide from its root. Keep every layer at the exact original position, scale, line art and colors. Do not redraw or restyle anything that is visible in the original. Imagine lifting the legs and body away before drawing the tail layer.
+
+Layer 0: everything that is not the tail: the whole character and the background exactly as in the original, with the tail completely removed and painted over with what it covers (the background and the legs).
+Layer 1: the COMPLETE tail only, as one continuous piece. The visible part of the tail exactly as it is in the original: same outline, fur, stripes, shading and line art, in the same place. Plus the hidden part: continue the tail from where it disappears behind the legs, behind the legs and body, up to its root at the base of the spine at the back of the hips, centred between the hips. Paint the hidden part in the same fur, stripe pattern, colors, shading and line art thickness, keeping the tail's width and narrowing naturally into a rounded root. Paint it complete and fully opaque, as if the legs and body were not there, so the tail can swing wide without a cut end. No legs, no body, no clothing, no hands, no hair and no shadows cast by other parts.
+
+Layer 1 sits behind the legs and body in the rig, so its hidden part is covered at rest. Layer 0 is the only opaque layer. Layer 1 must have clean antialiased edges, no white halo and nothing from other layers:
+
+Output: a PNG with a completely transparent background and a true alpha channel.
+Everything outside the requested part must be fully transparent (alpha 0).
+No checkerboard grid pattern, no solid white, black, grey or green background,
+no drop shadow, no ground shadow, no frame or border.

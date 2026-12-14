@@ -1,0 +1,20 @@
+Canvas lock: preserve 100% of the exact full-canvas 1:1 framing of the reference image
+(1536x1536), with the same pixel coordinates, scale and empty margins.
+Do not crop, zoom, resize, rotate or recenter the part; it must sit exactly where it sits
+in the reference so it can be stacked back onto the master sheet without moving.
+
+Draw 6 separate full-canvas registered layers from this close-up of an anime character's mouth, for Live2D rigging of talking (the A, I, U, E and O mouth shapes). Layers 1 to 5 are new mouth parts for this same character: draw them as this character's own mouth, in the same anime cel shading, line art thickness and colors as the reference, centred exactly where the closed mouth sits now, keeping the closed mouth's width and staying inside the face. Do not redraw or restyle anything that is visible in the original.
+
+Layer 0: everything that is not listed below: the face, nose, chin and everything around them, with the mouth line removed and painted over in clean skin.
+Layer 1: the open mouth's interior only, as one solid shape: the mouth opened only a little: a small, soft, cat-like open mouth, no wider than the closed mouth and about half as tall as it is wide, as when saying a quiet "ah", filled with a dark red mouth interior color, fully opaque inside, its edge exactly matching the inner edge of the lips of layer 4. No lips, no teeth, no tongue and no line art.
+Layer 2: the tongue only: a soft pink rounded tongue lying in the bottom of the open mouth of layer 1, painted complete as a full shape, including the parts the lips would hide.
+Layer 3: the upper teeth only: a thin, small white row of upper teeth with at most one tiny fang along the top edge of the open mouth of layer 1, painted complete as a full band.
+Layer 4: the open lips only: the line art of the same small open mouth as layer 1, in thin lines like the closed mouth, never a thick dark ring around the mouth and never full drawn lips: the upper lip line, the lower lip line and the mouth corners, at the same thickness and color as the closed mouth's line, with a transparent middle and nothing inside.
+Layer 5: a small rounded mouth only, for the O and U sounds: the mouth pursed into a small round open "o", complete with its own lip line and a dark interior, centred where the closed mouth is.
+
+Layer 0 is the only opaque layer. Layers 1 to 5 must have clean antialiased edges, no white halo and nothing from other layers:
+
+Output: a PNG with a completely transparent background and a true alpha channel.
+Everything outside the requested part must be fully transparent (alpha 0).
+No checkerboard grid pattern, no solid white, black, grey or green background,
+no drop shadow, no ground shadow, no frame or border.
