@@ -11,8 +11,12 @@ Lily is an original character by vivianhaydon: a corgi bartender in her mid fort
 
 ## 使用方式 · How to load
 
+**中文**
+
 1. 在线打开：<https://langcore-live2d-studio.togetherconsider.workers.dev/?pkg=vivianhaydon/lily-live2d>
 2. 或在任意 Studio 的扩展中心输入 `vivianhaydon/lily-live2d` 导入。
+
+**English**
 
 1. Open it online: <https://langcore-live2d-studio.togetherconsider.workers.dev/?pkg=vivianhaydon/lily-live2d>
 2. Or, in any copy of the Studio, enter `vivianhaydon/lily-live2d` in the extension center.
@@ -31,6 +35,8 @@ All 38 layers, in draw order. The long bases on the ears are hidden art that sit
 
 ## 角色包亮点 · Highlights
 
+**中文**
+
 - 从一张图自动拆出 38 个图层，全程无需手动切图。
 - 眼睛：每只 8 层（眼白、虹膜、高光、星星眼、上下睫毛、眼褶、闭眼）。
 - 嘴巴：6 层（闭嘴、口腔、舌头、牙齿、张嘴唇线、嘟嘴），采用适合吻部的小嘴造型。
@@ -38,6 +44,8 @@ All 38 layers, in draw order. The long bases on the ears are hidden art that sit
 - 尾巴完整绘制（包括被腿挡住的部分），以臀部为轴心摆动。
 - 耳根下方补画了隐藏部分，大幅转头时耳朵也不会脱离。
 - 手臂位于身体图层之后。
+
+**English**
 
 - 38 layers cut from one picture, with no hand cutting.
 - Eyes: 8 layers each (white, iris, highlight, starry sparkle, upper and lower lashes, crease, closed).
@@ -49,6 +57,8 @@ All 38 layers, in draw order. The long bases on the ears are hidden art that sit
 
 ## 制作过程 · How it was made
 
+**中文**
+
 1. 一张全身立绘，使用 MonaDev 的 [Prism v2](https://civitai.com/models/2998702?modelVersionId=3464694)（Krea 2 Turbo 微调模型）生成。
 2. Misakago 的 Nano Banana 3 拆件脚本（`batch_split.py`）：调用 4 次，得到 22 张图层。
 3. 本仓库的表情脚本：再调用 3 次，生成闭眼、嘴型组和完整尾巴。
@@ -56,6 +66,8 @@ All 38 layers, in draw order. The long bases on the ears are hidden art that sit
 5. 用摄像头面部捕捉测试、修正并重新构建。
 
 整个角色的 API 费用约 2 到 3 美元。表情脚本和角色包构建脚本位于 `tools/` 目录，与 Studio 一样采用 AGPL-3.0 协议，适用于任何用 Studio 拆件脚本拆分的角色。
+
+**English**
 
 1. One full-body picture, made with [Prism v2](https://civitai.com/models/2998702?modelVersionId=3464694) by MonaDev (a Krea 2 Turbo fine-tune).
 2. Misakago's Nano Banana 3 splitter (`batch_split.py`): four calls, 22 layer sheets.
