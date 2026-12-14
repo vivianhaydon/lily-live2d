@@ -19,6 +19,7 @@ registration code.
 ```
 --accent "#8E5BC8" --order 16 --ears cat --ear-overfill 40 --hair-tie split --i18n i18n/lily.json
 --creator vivianhaydon --creator-url https://github.com/vivianhaydon --license-id CC-BY-NC-ND-4.0
+--license "Lily (莉莉) © vivianhaydon, licensed under Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/): share with credit, no commercial use, no changed copies."
 ```
 
 `--ears cat` pins animal ears to the crown; `--ear-overfill` paints hidden ear art below each ear's base so a head turn

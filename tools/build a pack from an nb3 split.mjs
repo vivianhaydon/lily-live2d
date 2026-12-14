@@ -8,6 +8,10 @@
  *        [--accent #E8578A] [--order N] [--creator "Name"] [--creator-url https://...] [--license "<one line>"]
  *        [--license-id CC-BY-NC-ND-4.0]  the card's license field (default: all rights reserved, not for redistribution)
  *        [--i18n <file.json>]           per-language card text, e.g. {"zh-CN": {"name": "..."}}, laid over the default copy
+ *                                       (languages zh-CN, zh-TW, en, ja, ko; fields name, studioTitle, tagline,
+ *                                       featureHint, keywords; checked before anything is written. Fields longer
+ *                                       than the Workshop's limits get a warning.) --i18n and --license-id only
+ *                                       go into pack.json, so they do nothing with --out or a kept pack.json.
  *        [--ears cat] [--hair-tie split|paint] [--hair-tie-box x0,y0,x1,y1] [--ear-overfill <px>]   (see below)
  *        [--write-pack-json]            rewrite src/characters/<id>/pack.json if it already exists
  *        [--sanity <file.png>]          also write a restack of every part, for a quick look
@@ -117,6 +121,44 @@ if (opt['creator-url'] !== undefined && !/^https:\/\/\S+$/.test(opt['creator-url
 if (positionals.length !== 3) {
   console.error('Usage: node "scripts/on-model/build a pack from an nb3 split.mjs" <split folder> <pack id> "<display name>" [options]');
   process.exit(2);
+}
+// review 12-13 night: an empty --license-id would write an empty license field to the card; refuse it
+if (opt['license-id'] !== undefined && !opt['license-id'].trim()) {
+  console.error('--license-id is empty: give a license id (e.g. CC-BY-NC-ND-4.0), or leave the option out for "all rights reserved"');
+  process.exit(1);
+}
+// review 12-13 night: --i18n is read and checked here, before anything is written, so a bad file stops the build
+// with nothing changed. Locales are the studio's PackLocale list (src/characters/types.ts); card fields are the
+// CharacterPackCopy fields the studio reads (parseRemoteCopy in src/packages/githubPackageRepo.ts).
+const I18N_LOCALES = ['zh-CN', 'zh-TW', 'en', 'ja', 'ko'];
+const CARD_FIELDS = ['name', 'studioTitle', 'tagline', 'featureHint', 'keywords'];
+const isPlainObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+let i18nExtra = null;
+if (opt.i18n !== undefined) {
+  const fail = (why) => {
+    console.error(`--i18n ${opt.i18n}: ${why}. Nothing was changed.`);
+    process.exit(1);
+  };
+  let text;
+  try {
+    text = fs.readFileSync(opt.i18n, 'utf8');
+  } catch (err) {
+    fail(`could not read the file (${err.code ?? err.message})`);
+  }
+  try {
+    i18nExtra = JSON.parse(text);
+  } catch (err) {
+    fail(`not valid JSON (${err.message})`);
+  }
+  if (!isPlainObject(i18nExtra)) fail('the file must hold one object of languages, e.g. {"zh-CN": {"name": "..."}}');
+  for (const [lang, fields] of Object.entries(i18nExtra)) {
+    if (!I18N_LOCALES.includes(lang)) fail(`unknown language "${lang}" (allowed: ${I18N_LOCALES.join(', ')})`);
+    if (!isPlainObject(fields)) fail(`"${lang}" must be an object of card fields`);
+    for (const [key, value] of Object.entries(fields)) {
+      if (!CARD_FIELDS.includes(key)) fail(`"${lang}" has an unknown card field "${key}" (allowed: ${CARD_FIELDS.join(', ')})`);
+      if (typeof value !== 'string' || !value.trim()) fail(`"${lang}.${key}" must be a non-empty string`);
+    }
+  }
 }
 const [splitDir, packId, displayName] = positionals;
 if (!/^[a-z0-9][a-z0-9-]{0,31}$/.test(packId)) throw new Error(`Pack id must be lowercase letters, digits and hyphens: ${packId}`);
@@ -1039,6 +1081,15 @@ let packJsonState = packJsonExists && !opt['write-pack-json'] ? 'kept as it was'
 if (packJsonExists && !opt['write-pack-json'] && opt.out === undefined && (opt.creator !== undefined || opt['creator-url'] !== undefined)) {
   notes.push('--creator / --creator-url NOT written: pack.json already exists; add --write-pack-json to update it');
 }
+// review 12-13 night: the card options only go into pack.json, so say so when pack.json is not written
+{
+  const cardOpts = [opt.i18n !== undefined && '--i18n', opt['license-id'] !== undefined && '--license-id'].filter(Boolean);
+  if (cardOpts.length && opt.out !== undefined) {
+    notes.push(`${cardOpts.join(' / ')} NOT used: --out leaves pack.json alone (the card text and license field live there)`);
+  } else if (cardOpts.length && packJsonExists && !opt['write-pack-json']) {
+    notes.push(`${cardOpts.join(' / ')} NOT written: pack.json already exists; add --write-pack-json to update it`);
+  }
+}
 if (opt.out !== undefined) {
   packJsonState = 'left alone (--out)';
 } else if (packJsonExists && !opt['write-pack-json']) {
@@ -1090,13 +1141,32 @@ if (opt.out !== undefined) {
     license: opt['license-id'] ?? 'All rights reserved (the user\'s own original character, not for redistribution)',
     i18n: { 'zh-CN': copy, en: copy },
   };
-  // 12-13 (Lily, Wraith's 莉莉): per-language card text from a file, field by field over the English copy
-  if (opt.i18n) {
-    const extra = JSON.parse(fs.readFileSync(opt.i18n, 'utf8'));
-    for (const [lang, fields] of Object.entries(extra)) {
-      if (typeof fields !== 'object' || fields === null) throw new Error(`--i18n: "${lang}" must be an object of card fields`);
+  // 12-13 (Lily; her Chinese name 莉莉 was Wraith's suggestion, the character is vivianhaydon's): per-language card
+  // text from a file, field by field over the English copy. The file was read and checked at the start.
+  if (i18nExtra) {
+    for (const [lang, fields] of Object.entries(i18nExtra)) {
       packJson.i18n[lang] = { ...copy, ...(packJson.i18n[lang] ?? {}), ...fields };
     }
+  }
+  // review 12-13 night: the Workshop (GitHub packs) cuts each card field at these lengths (parseRemoteCopy in
+  // src/packages/githubPackageRepo.ts: control characters dropped, trimmed, then .slice(0, max), which counts
+  // UTF-16 code units). A warning, not a stop: the local studio shows the whole text.
+  const CARD_LIMITS = { name: 36, studioTitle: 48, tagline: 80, featureHint: 80, keywords: 120 };
+  const cardLength = (s) => s.replace(/[\u0000-\u001f\u007f]/g, '').trim().length;
+  // Checked as written: every language block, which is the default copy with any --i18n fields laid over it.
+  // The same text in several blocks gets one line.
+  const tooLong = new Map();
+  for (const [lang, fields] of Object.entries(packJson.i18n)) {
+    for (const [key, max] of Object.entries(CARD_LIMITS)) {
+      if (typeof fields[key] !== 'string' || cardLength(fields[key]) <= max) continue;
+      const from = fields[key] === copy[key] ? 'the default copy' : '--i18n';
+      const k = `${key}\u0000${fields[key]}`;
+      if (!tooLong.has(k)) tooLong.set(k, { key, max, n: cardLength(fields[key]), from, langs: [] });
+      tooLong.get(k).langs.push(lang);
+    }
+  }
+  for (const t of tooLong.values()) {
+    console.warn(`warning: card ${t.key} (${t.langs.join(', ')}, from ${t.from}) is ${t.n} characters; the Workshop cuts it at ${t.max}`);
   }
   fs.mkdirSync(path.dirname(packJsonPath), { recursive: true });
   fs.writeFileSync(packJsonPath, `${JSON.stringify(packJson, null, 2)}\n`);
